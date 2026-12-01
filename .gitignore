@@ -1,0 +1,47 @@
+# Flutter / Dart
+.build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.dart_tool/
+**/*.dart_tool/
+**/generated_plugin_registrant.dart
+
+# Android
+android/app/key.properties
+android/keystore*
+*.jks
+*.keystore
+*.bks
+android/local.properties
+android/app/src/main/google-services.json
+android/app/src/main/AndroidManifest.xml
+
+# iOS
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.perspectivev3
+**/ios/Symlink
+**/ios/.generated.xcconfig
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# Web
+web/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Firebase
+firebase.json
+firebase.debug.log
+.target_*
