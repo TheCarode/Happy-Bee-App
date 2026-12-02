@@ -195,6 +195,26 @@ class FirestoreService {
         });
   }
 
+  // Sesiones de un niño pertenecientes al apoderado autenticado.
+  // Incluir apoderadoUid es necesario para cumplir las Security Rules.
+  Stream<List<BrushingSessionModel>> getSessionsByChildAndApoderado(
+    String childId,
+    String apoderadoUid,
+  ) {
+    return _firestore
+        .collection('brushing_sessions')
+        .where('childId', isEqualTo: childId)
+        .where('apoderadoUid', isEqualTo: apoderadoUid)
+        .snapshots()
+        .map((snapshot) {
+      final sessions = snapshot.docs
+          .map((doc) => BrushingSessionModel.fromMap(doc.data()))
+          .toList();
+      sessions.sort((a, b) => b.fecha.compareTo(a.fecha));
+      return sessions;
+    });
+  }
+
   // Actualizar sesión de cepillado
   Future<void> updateSession(BrushingSessionModel session) async {
     await _firestore

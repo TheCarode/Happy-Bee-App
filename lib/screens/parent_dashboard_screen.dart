@@ -59,6 +59,23 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
                   label: const Text('Iniciar cepillado'),
                 ),
               ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    Navigator.pushNamed(
+                      context,
+                      '/brushing-history',
+                      arguments: child,
+                    );
+                  },
+                  icon: const Icon(Icons.calendar_month),
+                  label: const Text('Ver Seguimiento del cepillado'),
+                ),
+              ),
             ],
           ),
         );

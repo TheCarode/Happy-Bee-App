@@ -25,9 +25,9 @@ HappyBee es un MVP Android desarrollado con Flutter y Firebase. El apoderado pue
 | RF-01 / RF-02 — Registro, login y logout con Firebase Auth | Implementado |
 | RF-03 — Perfil infantil (crear/consultar/actualizar) | En desarrollo |
 | RF-05 — Registro de sesiones de cepillado | En desarrollo |
-| RF-06 / RF-07 — Guía interactiva y técnica por zonas | Prototipo |
-| RF-08 — Evidencia con cámara real y permisos | Pendiente |
-| RF-26 — Panel del apoderado | Prototipo |
+| RF-06 / RF-07 — Guía interactiva y técnica por zonas | Implementado |
+| RF-08 — Evidencia con cámara real y permisos | Captura aleatoria implementada; Storage pendiente de activar |
+| RF-26 — Panel del apoderado | Implementado |
 | Persistencia de sesión al reiniciar la app | Implementado |
 
 ## Configuración de Firebase
@@ -38,7 +38,7 @@ HappyBee es un MVP Android desarrollado con Flutter y Firebase. El apoderado pue
 - Archivo de configuración del cliente: `lib/firebase_options.dart`
 - Proveedor habilitado: **Correo electrónico/contraseña**
 - Reglas de Firestore publicadas: cada apoderado solo accede a su propio documento `users/{uid}` y a sus `children` y `brushing_sessions`.
-- Firebase Storage requiere plan **Blaze** para habilitarse; actualmente no está activo.
+- Firebase Storage requiere plan **Blaze** para habilitarse; actualmente no está activo. Si la subida falla, la sesión se guarda en Firestore con `estadoEvidencia: "no_disponible"`.
 
 ### Cuenta de demostración
 

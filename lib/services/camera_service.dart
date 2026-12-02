@@ -11,6 +11,37 @@ class CameraService {
     return _cameras;
   }
 
+  // Inicializar cámara frontal (selfie) para la sesión de cepillado.
+  // Devuelve el mensaje de error si falla, o null si todo salió bien.
+  Future<String?> initializeSelfieCamera() async {
+    try {
+      if (_cameras.isEmpty) {
+        await getAvailableCameras();
+      }
+      if (_cameras.isEmpty) return 'No hay cámaras disponibles en el dispositivo.';
+
+      final front = _cameras.firstWhere(
+        (camera) => camera.lensDirection == CameraLensDirection.front,
+        orElse: () => _cameras.first,
+      );
+
+      _controller = CameraController(
+        front,
+        ResolutionPreset.medium,
+        enableAudio: false,
+      );
+      await _controller!.initialize();
+      _isInitialized = true;
+      return null;
+    } on CameraException catch (e) {
+      _controller = null;
+      _isInitialized = false;
+      return e.description ?? e.code;
+    } catch (e) {
+      return e.toString();
+    }
+  }
+
   // Inicializar cámara (por defecto la trasera)
   Future<bool> initializeCamera({int cameraIndex = 0}) async {
     if (_cameras.isEmpty) {

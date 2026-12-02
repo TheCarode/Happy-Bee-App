@@ -11,6 +11,7 @@ import 'screens/register_screen.dart';
 import 'screens/child_profile_screen.dart';
 import 'screens/brushing_session_screen.dart';
 import 'screens/brushing_start_screen.dart';
+import 'screens/brushing_history_screen.dart';
 import 'screens/parent_dashboard_screen.dart';
 import 'models/child_model.dart';
 
@@ -68,6 +69,9 @@ class HappyBeeApp extends StatelessWidget {
                 child: ModalRoute.of(context)?.settings.arguments as ChildModel?,
               ),
           '/brushing-session': (context) => BrushingSessionScreen(
+                child: ModalRoute.of(context)?.settings.arguments as ChildModel?,
+              ),
+          '/brushing-history': (context) => BrushingHistoryScreen(
                 child: ModalRoute.of(context)?.settings.arguments as ChildModel?,
               ),
           '/parent-dashboard': (context) => const ParentDashboardScreen(),
