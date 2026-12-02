@@ -54,6 +54,8 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
       edad: edad,
     );
 
+    if (!mounted) return;
+
     if (childProvider.error == null) {
       Navigator.pop(context);
     } else {

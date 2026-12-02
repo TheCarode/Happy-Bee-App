@@ -26,7 +26,7 @@ class _BrushingSessionScreenState extends State<BrushingSessionScreen> {
   bool _isSessionActive = false;
   bool _isPaused = false;
   bool _cameraInitialized = false;
-  bool _showCamera = false;
+  final bool _showCamera = false;
   bool _evidenceCaptured = false;
   String? _evidenceImagePath;
   String? _evidenceUrl;

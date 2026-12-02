@@ -28,12 +28,10 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: HappyBeeColors.azulPrincipal,
         secondary: HappyBeeColors.amarilloHappyBee,
-        surface: HappyBeeColors.azulCasiBlanco,
-        background: HappyBeeColors.cremaSuave,
+        surface: HappyBeeColors.cremaSuave,
         onPrimary: Colors.white,
         onSecondary: HappyBeeColors.negroFranjas,
         onSurface: HappyBeeColors.azulPrincipal,
-        onBackground: HappyBeeColors.azulPrincipal,
       ),
       scaffoldBackgroundColor: HappyBeeColors.cremaSuave,
       appBarTheme: const AppBarTheme(
@@ -86,7 +84,9 @@ class AppTheme {
           borderSide: const BorderSide(color: HappyBeeColors.azulPrincipal, width: 2),
         ),
         labelStyle: TextStyle(color: HappyBeeColors.azulPrincipal),
-        hintStyle: TextStyle(color: HappyBeeColors.azulMedio.withOpacity(0.7)),
+        hintStyle: TextStyle(
+          color: HappyBeeColors.azulMedio.withValues(alpha: 0.7),
+        ),
       ),
       textTheme: const TextTheme(
         displayLarge: TextStyle(

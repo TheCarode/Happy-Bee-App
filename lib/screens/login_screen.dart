@@ -31,6 +31,8 @@ class _LoginScreenState extends State<LoginScreen> {
       password: _passwordController.text.trim(),
     );
 
+    if (!mounted) return;
+
     if (authProvider.error == null && authProvider.isAuthenticated) {
       Navigator.pushReplacementNamed(context, '/parent-dashboard');
     } else {

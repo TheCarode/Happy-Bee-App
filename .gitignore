@@ -13,9 +13,13 @@ android/keystore*
 *.jks
 *.keystore
 *.bks
+*.p12
+*.pfx
 android/local.properties
 android/app/src/main/google-services.json
-android/app/src/main/AndroidManifest.xml
+
+# Build outputs
+build/
 
 # iOS
 **/ios/**/*.mode1v3
@@ -45,3 +49,12 @@ Thumbs.db
 firebase.json
 firebase.debug.log
 .target_*
+*-adminsdk.json
+serviceAccount*.json
+*service-account*.json
+
+# Credenciales y secretos
+.env
+.env.*
+*.env
+*.pem

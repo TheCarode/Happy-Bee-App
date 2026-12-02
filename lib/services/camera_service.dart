@@ -1,5 +1,4 @@
 import 'package:camera/camera.dart';
-import 'dart:io';
 
 class CameraService {
   CameraController? _controller;
@@ -33,7 +32,7 @@ class CameraService {
 
   // Tomar foto
   Future<XFile?> takePicture() async {
-    if (_controller == null || !_isInitialized!) return null;
+    if (_controller == null || !_isInitialized) return null;
 
     try {
       final photo = await _controller!.takePicture();

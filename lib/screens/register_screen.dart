@@ -36,6 +36,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       nombre: _nombreController.text.trim(),
     );
 
+    if (!mounted) return;
+
     if (authProvider.error == null && authProvider.isAuthenticated) {
       Navigator.pushReplacementNamed(context, '/parent-dashboard');
     } else {

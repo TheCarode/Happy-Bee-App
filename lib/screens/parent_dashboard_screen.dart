@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:intl/intl.dart';
 import '../../theme/app_theme.dart';
 import '../../providers/app_providers.dart';
 import '../../models/child_model.dart';
@@ -13,8 +12,6 @@ class ParentDashboardScreen extends StatefulWidget {
 }
 
 class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
-  final DateFormat _dateFormat = DateFormat('dd/MM/yyyy HH:mm');
-
   Future<void> _cerrarSesion() async {
     await Provider.of<AuthProvider>(context, listen: false).logout();
     if (!mounted) return;
@@ -138,7 +135,7 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
                   width: double.infinity,
                   height: 56,
                   child: OutlinedButton.icon(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: _cerrarSesion,
                     icon: const Icon(Icons.logout),
                     label: const Text('Cerrar sesión'),
                   ),
