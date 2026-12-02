@@ -37,3 +37,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon/happybee.png
+    - assets/icon/happybee2.png

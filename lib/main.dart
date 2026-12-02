@@ -10,7 +10,9 @@ import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/child_profile_screen.dart';
 import 'screens/brushing_session_screen.dart';
+import 'screens/brushing_start_screen.dart';
 import 'screens/parent_dashboard_screen.dart';
+import 'models/child_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -62,7 +64,12 @@ class HappyBeeApp extends StatelessWidget {
           '/login': (context) => const LoginScreen(),
           '/register': (context) => const RegisterScreen(),
           '/child-profile': (context) => const ChildProfileScreen(),
-          '/brushing-session': (context) => BrushingSessionScreen(child: null),
+          '/brushing-start': (context) => BrushingStartScreen(
+                child: ModalRoute.of(context)?.settings.arguments as ChildModel?,
+              ),
+          '/brushing-session': (context) => BrushingSessionScreen(
+                child: ModalRoute.of(context)?.settings.arguments as ChildModel?,
+              ),
           '/parent-dashboard': (context) => const ParentDashboardScreen(),
         },
       ),
